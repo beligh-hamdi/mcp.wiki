@@ -30,6 +30,12 @@ spec:
               name: http
             - containerPort: 6334
               name: grpc
+          env:
+            - name: QDRANT__SERVICE__API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: qdrant-secret
+                  key: api-key
           volumeMounts:
             - name: qdrant-storage
               mountPath: /qdrant/storage
@@ -99,3 +105,24 @@ spec:
   tls:
     termination: passthrough
 ```
+
+
+### Workloads -> Secrets
+
+```
+name: qdrant-secret
+
+key: api-key
+
+value: 7a23bae062bd5815606a7ced63ec81db286d840bb85619d0fce61809df4cf04d
+
+```
+
+
+QDRANT__SERVICE__API_KEY: "7a23bae062bd5815606a7ced63ec81db286d840bb85619d0fce61809df4cf04d"
+
+
+
+https://medium.com/@fadil.parves/qdrant-self-hosted-28a30106e9dd
+
+https://sliplane.io/blog/self-hosting-qdrant-with-docker-on-ubuntu-server

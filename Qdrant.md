@@ -1,7 +1,10 @@
 # Storage -> PVC (PersisentVolumeClaims)
 
-- drant-snapshots
+- qdrant-snapshots
 - qdrant-storage
+
+
+# Workloads -> Deployments
 
 ```yaml
 apiVersion: apps/v1
